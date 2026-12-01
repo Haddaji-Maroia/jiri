@@ -12,6 +12,7 @@ new class extends Component {
     {
         return auth()->user()->jiris()
             ->withCount(['evaluated', 'evaluators'])
+            ->where('name', 'like', '%' . $this->search . '%')
             ->orderBy('date')
             ->get();
     }
