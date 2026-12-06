@@ -7,7 +7,7 @@
             Design Web 16 Juin 2026 - 9h00
         </h1>
 
-        <x-ui.add-button>Ajouter un projet</x-ui.add-button>
+        <x-ui.buttons.add-button>Ajouter un projet</x-ui.buttons.add-button>
 
     </div>
 
@@ -105,7 +105,7 @@
 
             </div>
 
-            <x-ui.add-button>Ajouter un étudiant</x-ui.add-button>
+            <x-ui.buttons.add-button>Ajouter un étudiant</x-ui.buttons.add-button>
 
 
         </div>
@@ -163,7 +163,7 @@
 
             </div>
 
-            <x-ui.add-button>Ajouter un membre</x-ui.add-button>
+            <x-ui.buttons.add-button>Ajouter un membre</x-ui.buttons.add-button>
 
         </div>
 
