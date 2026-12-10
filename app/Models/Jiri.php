@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 
-#[Fillable(['name','date','begins_at','ends_at','status','user_id'])]
+#[Fillable(['name','date','begins_at','ends_at','status','user_id', 'slug'])]
 class Jiri extends Model
 {
     use HasUuids, HasFactory;
@@ -38,6 +39,18 @@ class Jiri extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Jiri $jiri) {
+            $jiri->generateSlug();
+        });
+    }
+
+    public function generateSlug(): void
+    {
+        $this->slug = Str::slug($this->name) . '-' . Str::random(4);
     }
 
 }

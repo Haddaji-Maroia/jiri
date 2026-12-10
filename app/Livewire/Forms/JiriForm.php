@@ -23,23 +23,6 @@ class JiriForm extends Form
     public string $ends_at = '';
 
 
-
-    public function save()
-    {
-
-        //dd($this->name);
-        $this->validate();
-
-        $jiri = auth()->user()->jiris()->create([
-            'name' => $this->name,
-            'date' => $this->date,
-            'begins_at' => $this->begins_at,
-            'ends_at' => $this->ends_at
-        ]);
-
-        //dd($jiri);
-    }
-
     public function store(): Jiri
     {
         $this->validate();
