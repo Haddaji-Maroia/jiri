@@ -1,12 +1,24 @@
+<?php
 
-<x-layouts.admin>
+use App\Models\Jiri;
+use Livewire\Attributes\Layout;
+use Livewire\Attributes\Validate;
+use Livewire\Component;
 
+new #[Layout('components.layouts.admin')]
+class extends Component {
+
+ public Jiri $jiri;
+
+};
+?>
+
+<div>
     <div class="flex justify-between items-center mb-6">
 
         <h1 class="text-xl font-semibold">
-            Design Web 16 Juin 2026 - 9h00
+            {{ $jiri->name }}
         </h1>
-
         <x-ui.buttons.add-button>Ajouter un projet</x-ui.buttons.add-button>
 
     </div>
@@ -168,5 +180,4 @@
         </div>
 
     </div>
-
-</x-layouts.admin>
+</div>

@@ -13,7 +13,7 @@ return new class extends Migration {
             $table->date('date');
             $table->time('begins_at');
             $table->time('ends_at');
-            $table->string('status');
+            $table->string('status')->default('upcoming');
             $table->foreignUuid('user_id')->constrained('users','id');
             $table->timestamps();
         });

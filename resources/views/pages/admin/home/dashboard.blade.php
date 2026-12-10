@@ -4,12 +4,10 @@
         <input type="search" placeholder="Chercher une épreuve"
                class="bg-white rounded-lg px-4 py-3 w-72">
 
-        <button x-data
-                type="button"
-                @click="$dispatch('open-add-epreuve')"
-                class="bg-blue-800 text-white rounded-lg px-12 py-3 hover:bg-blue-900 cursor-pointer ">
+        <a class="bg-blue-800 text-white rounded-lg px-12 py-3 hover:bg-blue-900 cursor-pointer "
+           href="{{ route('jiri.create') }}">
             + Ajouter une épreuve
-        </button>
+        </a>
     </div>
 
     <x-jiri.section title="En cours">
