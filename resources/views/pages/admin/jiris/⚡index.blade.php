@@ -31,17 +31,17 @@ new #[Layout('components.layouts.admin')] class extends Component {
 
     <div class="flex flex-col gap-4 mt-8">
         @forelse ($this->jiris as $jiri)
-            <x-jiri.card
-                :title="$jiri->name"
-                :students="$jiri->evaluated_count"
-                :jury="$jiri->evaluators_count"
-                status="À venir"
-                wire:key="{{ $jiri->id }}"
-            />
+            <a href="{{ route('jiri.show', $jiri) }}" wire:key="{{ $jiri->id }}" class="block">
+                <x-jiri.card
+                    :title="$jiri->name"
+                    :students="$jiri->evaluated_count"
+                    :jury="$jiri->evaluators_count"
+                    status="À venir"
+                />
+            </a>
         @empty
             <p class="text-gray-500">Aucune épreuve trouvée.</p>
         @endforelse
     </div>
 
-    <x-modals.add-jiri />
 </div>
