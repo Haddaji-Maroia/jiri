@@ -4,8 +4,8 @@
     $active = $status === 'En cours';
 @endphp
 
-<a href="{{ route('jiri.index') }}">
-    <div @class([
+
+<div @class([
     'bg-white rounded-xl px-7 py-5 flex justify-between items-start cursor-pointer ',
     'border border-blue-800' => $active,
 ])>
@@ -25,8 +25,8 @@
     ])>
         {{ $status }}
     </span>
-    </div>
-</a>
+</div>
+
 
 
 
