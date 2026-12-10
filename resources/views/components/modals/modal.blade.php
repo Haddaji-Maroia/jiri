@@ -3,7 +3,7 @@
 <dialog id="{{ $id }}" class="rounded-2xl p-8 w-full max-w-md m-auto backdrop:bg-black/40">
     <div class="flex justify-between items-start mb-1">
         <h2 class="font-semibold text-lg">{{ $title }}</h2>
-        <button type="button" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button>
+        <button type="button" @click="$wire.close" aria-label="Fermer">✕</button>
     </div>
 
     @if ($subtitle)
