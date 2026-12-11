@@ -5,11 +5,14 @@ use Illuminate\Support\Carbon;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use App\Livewire\Forms\JiriForm;
 
 new #[Layout('components.layouts.admin')]
 class extends Component {
 
     public Jiri $jiri;
+    public JiriForm $form;
+    public bool $editing = false;
 
     public string $studentSearch = '';
     public string $evaluatorSearch = '';
@@ -53,6 +56,19 @@ class extends Component {
             ->orderBy('name')
             ->get();
     }
+
+    public function openEdit(): void
+    {
+        $this->form->setJiri($this->jiri);
+        $this->editing = true;
+    }
+
+    public function saveEdit(): void
+    {
+        $this->form->update();
+        $this->jiri->refresh();
+        $this->editing = false;
+    }
 };
 ?>
 
@@ -81,10 +97,7 @@ class extends Component {
             </div>
         </div>
 
-        <a href="#"
-           class="shrink-0 border border-blue-800 text-blue-800 rounded-lg px-6 py-2 hover:bg-blue-50">
-            Modifier l'épreuve
-        </a>
+        <button type="button" wire:click="openEdit" class="btn-sec">Modifier l'épreuve</button>
     </div>
 
 
@@ -180,4 +193,18 @@ class extends Component {
             @endforelse
         </div>
     </section>
+
+    <x-modals.modal :show="$editing" close="$set('editing', false)"
+                title="Modifier l'épreuve" subtitle="Modifiez les informations de l'épreuve.">
+        <form wire:submit="saveEdit">
+            <x-label-and-input type="text" model="form.name" name="form.name">Nom de l'épreuve</x-label-and-input>
+            <x-label-and-input type="date" model="form.date" name="form.date">Date</x-label-and-input>
+            <x-label-and-input type="time" model="form.begins_at" name="form.begins_at">Heure de début</x-label-and-input>
+            <x-label-and-input type="time" model="form.ends_at" name="form.ends_at">Heure de fin</x-label-and-input>
+
+            <button type="submit" class="w-full bg-blue-800 text-white rounded-lg py-3 mt-4 hover:bg-blue-900 cursor-pointer">
+                Enregistrer les modifications
+            </button>
+        </form>
+    </x-modals.modal>
 </div>
