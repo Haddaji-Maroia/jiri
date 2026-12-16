@@ -60,7 +60,7 @@ class extends Component {
             <tr wire:key="{{ $jiri->id }}" class="relative even:bg-gray-50 hover:bg-blue-50">
 
                 <x-ui.table.td>
-                    <a href="{{ route('jiri.show', $jiri) }}" class="font-medium text-blue-800 hover:underline after:absolute after:inset-0">{{ $jiri->name }}</a>
+                    <a href="{{ route('jiri.show', $jiri) }}" class="font-medium after:absolute after:inset-0">{{ $jiri->name }}</a>
                 </x-ui.table.td>
                 <x-ui.table.td>{{ Carbon::parse($jiri->date)->format('d/m/Y') }}</x-ui.table.td>
                 <x-ui.table.td>{{ substr($jiri->begins_at, 0, 5) }} – {{ substr($jiri->ends_at, 0, 5) }}</x-ui.table.td>
@@ -86,5 +86,5 @@ class extends Component {
         @endforelse
     </x-ui.table>
 
-    <livewire:jiri.edit-jiri />
+    <livewire:modals.edit-jiri />
 </div>
