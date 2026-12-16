@@ -25,24 +25,24 @@ class extends Component {
 
         <form wire:submit="save" class="space-y-2">
 
-            <x-label-and-input type="text" model="form.name" name="form.name" placeholder="Ex. Projets Web S3">
+            <x-forms.label-and-input type="text" model="form.name" name="form.name" placeholder="Ex. Projets Web S3">
                 Nom de l'épreuve
-            </x-label-and-input>
+            </x-forms.label-and-input>
 
-            <x-label-and-input type="date" model="form.date" name="form.date">
+            <x-forms.label-and-input type="date" model="form.date" name="form.date">
                 Date
-            </x-label-and-input>
+            </x-forms.label-and-input>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <x-label-and-input type="time" model="form.begins_at" name="form.begins_at">
+                    <x-forms.label-and-input type="time" model="form.begins_at" name="form.begins_at">
                         Heure de début
-                    </x-label-and-input>
+                    </x-forms.label-and-input>
                 </div>
                 <div>
-                    <x-label-and-input type="time" model="form.ends_at" name="form.ends_at">
+                    <x-forms.label-and-input type="time" model="form.ends_at" name="form.ends_at">
                         Heure de fin
-                    </x-label-and-input>
+                    </x-forms.label-and-input>
                 </div>
             </div>
 
