@@ -2,41 +2,64 @@
 
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 new #[Layout('components.layouts.admin')]
 class extends Component {
 
+
     public string $search = '';
+    public string $sortField = 'lastname';
+    public string $sortDirection = 'asc';
+
 
     #[Computed]
     public function contacts()
     {
         return auth()->user()->contacts()
-            ->withCount('jiris')
             ->where(function ($query) {
                 $query->where('firstname', 'like', '%' . $this->search . '%')
                     ->orWhere('lastname', 'like', '%' . $this->search . '%')
                     ->orWhere('email', 'like', '%' . $this->search . '%');
             })
-            ->orderBy('lastname')
+            ->orderBy($this->sortField, $this->sortDirection)
             ->get();
     }
+
+    public function sortBy(string $field): void
+    {
+        if ($this->sortField === $field) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortField = $field;
+            $this->sortDirection = 'asc';
+        }
+    }
+
+    #[On('contact-added')]
+    #[On('contact-deleted')]
+    public function refreshContacts(): void
+    {
+    }
+
 };
 ?>
 
 <div>
     <x-ui.page-header title="Contacts">
-        <x-ui.buttons.primary-button>+ Ajouter un nouveau contact</x-ui.buttons.primary-button>
+        <x-ui.buttons.primary-button wire:click="$dispatch('open-add-contact')">
+            + Ajouter un nouveau contact
+        </x-ui.buttons.primary-button>
     </x-ui.page-header>
 
-    <x-ui.search-input wire:model.live="search" placeholder="Chercher un contact" class="mb-8" />
+    <x-ui.search-input wire:model.live.debounce.300ms="search" placeholder="Chercher un contact" class="mb-8"/>
 
     <x-ui.table>
         <x-slot:head>
-            <x-ui.table.th>Nom</x-ui.table.th>
-            <x-ui.table.th>Prénom</x-ui.table.th>
-            <x-ui.table.th>Email</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'lastname' ? $sortDirection : null" wire:click="sortBy('lastname')">Nom</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'firstname' ? $sortDirection : null" wire:click="sortBy('firstname')">Prénom</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'email' ? $sortDirection : null" wire:click="sortBy('email')">Email</x-ui.table.th>
             <x-ui.table.th align="center">Actions</x-ui.table.th>
         </x-slot:head>
 
@@ -45,7 +68,9 @@ class extends Component {
                 <x-ui.table.td>{{ $contact->lastname }}</x-ui.table.td>
                 <x-ui.table.td>{{ $contact->firstname }}</x-ui.table.td>
                 <x-ui.table.td>{{ $contact->email }}</x-ui.table.td>
-                <x-ui.table.td><x-ui.table.table-actions /></x-ui.table.td>
+                <x-ui.table.td>
+                    <livewire:ui.actions type="contact" :item-id="$contact->id" :key="'actions-' . $contact->id" />
+                </x-ui.table.td>
             </tr>
         @empty
             <tr>
@@ -53,9 +78,6 @@ class extends Component {
             </tr>
         @endforelse
     </x-ui.table>
+
+    <livewire:modals.add-contact/>
 </div>
-
-
-
-
-
