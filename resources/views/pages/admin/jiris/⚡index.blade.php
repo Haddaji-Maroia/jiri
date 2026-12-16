@@ -29,31 +29,23 @@ class extends Component {
 };
 ?>
 
-@php
-    $statusLabels = [
-        'upcoming' => 'À venir',
-        'ongoing' => 'En cours',
-        'finished' => 'Terminée',
-        'archived' => 'Archivée',
-    ];
-@endphp
 
 <div>
-    <x-ui.page-header title="Épreuves">
-        <a href="{{ route('jiri.create') }}" class="btn-main">+ Ajouter une épreuve</a>
+    <x-ui.page-header :title="__('titles.jiris')">
+        <a href="{{ route('jiri.create') }}" class="btn-main">{{ __('actions.add-jiri') }}</a>
     </x-ui.page-header>
 
-    <x-ui.search-input wire:model.live.debounce.300ms="search" placeholder="Chercher une épreuve" class="mb-8" />
+    <x-ui.search-input wire:model.live.debounce.300ms="search" :placeholder="__('messages.search-jiri')" class="mb-8" />
 
     <x-ui.table>
         <x-slot:head>
-            <x-ui.table.th>Nom</x-ui.table.th>
-            <x-ui.table.th>Date</x-ui.table.th>
-            <x-ui.table.th>Horaires</x-ui.table.th>
-            <x-ui.table.th align="center">Étudiants</x-ui.table.th>
-            <x-ui.table.th align="center">Jury</x-ui.table.th>
-            <x-ui.table.th align="center">Statut</x-ui.table.th>
-            <x-ui.table.th align="center">Actions</x-ui.table.th>
+            <x-ui.table.th>{{ __('table.name') }}</x-ui.table.th>
+            <x-ui.table.th>{{ __('table.date') }}</x-ui.table.th>
+            <x-ui.table.th>{{ __('table.hours') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('titles.students') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('titles.jury-members') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('table.status') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('table.actions') }}</x-ui.table.th>
         </x-slot:head>
 
         @forelse ($this->jiris as $jiri)
@@ -67,9 +59,7 @@ class extends Component {
                 <x-ui.table.td class="text-center">{{ $jiri->evaluated_count }}</x-ui.table.td>
                 <x-ui.table.td class="text-center">{{ $jiri->evaluators_count }}</x-ui.table.td>
                 <x-ui.table.td class="text-center">
-                    <span class="text-sm px-3 py-1 rounded-lg border border-blue-800 text-blue-800">
-                        {{ $statusLabels[$jiri->status] ?? $jiri->status }}
-                    </span>
+                    <x-jiri.status-badge :status="$jiri->status" />
                 </x-ui.table.td>
 
                 <x-ui.table.td>
@@ -80,7 +70,7 @@ class extends Component {
             </tr>
         @empty
             <tr>
-                <x-ui.table.td colspan="7" class="text-center text-gray-500">Aucune épreuve trouvée.</x-ui.table.td>
+                <x-ui.table.td colspan="7" class="text-center text-gray-500">{{ __('messages.no-jiri') }}</x-ui.table.td>
 
             </tr>
         @endforelse
