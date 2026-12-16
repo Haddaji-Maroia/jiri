@@ -44,20 +44,20 @@ class extends Component {
 ?>
 
 <div>
-    <x-ui.page-header title="Projets">
+    <x-ui.page-header :title="__('titles.projects')">
         <x-ui.buttons.primary-button wire:click="$dispatch('open-add-project')">
-            + Ajouter un nouveau projet
+            {{ __('actions.add-project') }}
         </x-ui.buttons.primary-button>
     </x-ui.page-header>
 
-    <x-ui.search-input wire:model.live.debounce.300ms="search" placeholder="Chercher un projet" class="mb-8" />
+    <x-ui.search-input wire:model.live.debounce.300ms="search" :placeholder="__('messages.search-project')" class="mb-8" />
 
     <x-ui.table>
         <x-slot:head>
-            <x-ui.table.th sortable :direction="$sortField === 'name' ? $sortDirection : null" wire:click="sortBy('name')">Nom</x-ui.table.th>
-            <x-ui.table.th sortable :direction="$sortField === 'description' ? $sortDirection : null" wire:click="sortBy('description')">Description</x-ui.table.th>
-            <x-ui.table.th align="center">Lien</x-ui.table.th>
-            <x-ui.table.th align="center">Actions</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'name' ? $sortDirection : null" wire:click="sortBy('name')">{{ __('table.name') }}</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'description' ? $sortDirection : null" wire:click="sortBy('description')">{{ __('table.description') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('table.link') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('table.actions') }}</x-ui.table.th>
         </x-slot:head>
 
         @forelse ($this->projects as $project)
@@ -84,7 +84,7 @@ class extends Component {
         @empty
             <tr>
                 <x-ui.table.td colspan="4" class="text-center text-gray-500">
-                    Aucun projet trouvé.
+                    {{ __('messages.no-project') }}
                 </x-ui.table.td>
             </tr>
         @endforelse
