@@ -1,9 +1,7 @@
 <?php
 
 use App\Livewire\Forms\JiriForm;
-use App\Models\Jiri;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 new #[Layout('components.layouts.admin')]
@@ -12,21 +10,20 @@ class extends Component {
 
     public function save()
     {
-         $jiri =  $this->form->store();
+        $jiri = $this->form->store();
 
         return $this->redirect(route('jiri.show', $jiri));
     }
 };
 ?>
 
-<div>
-    <div class="bg-white rounded-2xl p-8 w-full h-full flex flex-col">
-        <div class="flex justify-between mb-1 ">
-            <h2 class="font-semibold text-lg">Nouvelle épreuve</h2>
-        </div>
-        <p class="text-gray-600 mb-8">Créez une nouvelle épreuve pour organiser votre jury.</p>
+<div class="max-w-xl mx-auto">
 
-        <form class="flex flex-col h-full " wire:submit.prevent="save">
+    <div class="bg-white rounded-2xl p-8">
+        <h1 class="text-2xl font-semibold mb-1">Nouvelle épreuve</h1>
+        <p class="text-gray-500 mb-8">Créez une nouvelle épreuve pour organiser votre jury.</p>
+
+        <form wire:submit="save" class="space-y-2">
 
             <x-label-and-input type="text" model="form.name" name="form.name" placeholder="Ex. Projets Web S3">
                 Nom de l'épreuve
@@ -36,20 +33,33 @@ class extends Component {
                 Date
             </x-label-and-input>
 
-            <x-label-and-input type="time" model="form.begins_at" name="form.begins_at">
-                Heure de début
-            </x-label-and-input>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <x-label-and-input type="time" model="form.begins_at" name="form.begins_at">
+                        Heure de début
+                    </x-label-and-input>
+                </div>
+                <div>
+                    <x-label-and-input type="time" model="form.ends_at" name="form.ends_at">
+                        Heure de fin
+                    </x-label-and-input>
+                </div>
+            </div>
 
-            <x-label-and-input type="time" model="form.ends_at" name="form.ends_at">
-                Heure de fin
-            </x-label-and-input>
+            <p class="text-sm text-gray-400 pt-2">
+                Vous pourrez ajouter les étudiants, les membres du jury et les projets juste après.
+            </p>
 
-            <button type="submit"
-                    class="w-full self-end mt-auto bg-blue-800 text-white rounded-lg py-3 cursor-pointer">
-                Créer l'épreuve
-            </button>
+            <div class="flex flex-col-reverse sm:flex-row gap-3 pt-6">
+                <a href="{{ route('jiri.index') }}"
+                   class="sm:flex-1 text-center border border-blue-800 text-blue-800 rounded-lg py-3 hover:bg-blue-50">
+                    Annuler
+                </a>
+                <button type="submit"
+                        class="sm:flex-1 bg-blue-800 text-white rounded-lg py-3 hover:bg-blue-900 cursor-pointer">
+                    Créer l'épreuve
+                </button>
+            </div>
         </form>
     </div>
 </div>
-
-
