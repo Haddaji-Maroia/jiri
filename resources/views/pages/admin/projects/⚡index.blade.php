@@ -2,21 +2,42 @@
 
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 new #[Layout('components.layouts.admin')]
 class extends Component {
 
     public string $search = '';
+    public string $sortField = 'name';
+    public string $sortDirection = 'asc';
 
     #[Computed]
     public function projects()
     {
         return auth()->user()->projects()
-            ->withCount('jiris')
-            ->where('name', 'like', '%' . $this->search . '%')
-            ->orderBy('name')
+            ->where(function ($query) {
+                $query->where('name', 'like', '%' . $this->search . '%')
+                    ->orWhere('description', 'like', '%' . $this->search . '%');
+            })
+            ->orderBy($this->sortField, $this->sortDirection)
             ->get();
+    }
+
+    public function sortBy(string $field): void
+    {
+        if ($this->sortField === $field) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortField = $field;
+            $this->sortDirection = 'asc';
+        }
+    }
+
+    #[On('project-added')]
+    #[On('project-deleted')]
+    public function refreshProjects(): void
+    {
     }
 
 };
@@ -24,15 +45,17 @@ class extends Component {
 
 <div>
     <x-ui.page-header title="Projets">
-        <x-ui.buttons.primary-button>+ Ajouter un nouveau projet</x-ui.buttons.primary-button>
+        <x-ui.buttons.primary-button wire:click="$dispatch('open-add-project')">
+            + Ajouter un nouveau projet
+        </x-ui.buttons.primary-button>
     </x-ui.page-header>
 
-    <x-ui.search-input wire:model.live="search" placeholder="Chercher un projet" class="mb-8" />
+    <x-ui.search-input wire:model.live.debounce.300ms="search" placeholder="Chercher un projet" class="mb-8" />
 
     <x-ui.table>
         <x-slot:head>
-            <x-ui.table.th>Nom</x-ui.table.th>
-            <x-ui.table.th>Description</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'name' ? $sortDirection : null" wire:click="sortBy('name')">Nom</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'description' ? $sortDirection : null" wire:click="sortBy('description')">Description</x-ui.table.th>
             <x-ui.table.th align="center">Lien</x-ui.table.th>
             <x-ui.table.th align="center">Actions</x-ui.table.th>
         </x-slot:head>
@@ -55,7 +78,7 @@ class extends Component {
                 </x-ui.table.td>
 
                 <x-ui.table.td>
-                    <x-ui.table.table-actions/>
+                    <livewire:ui.actions type="project" :item-id="$project->id" :key="'actions-' . $project->id" />
                 </x-ui.table.td>
             </tr>
         @empty
@@ -66,4 +89,6 @@ class extends Component {
             </tr>
         @endforelse
     </x-ui.table>
+
+    <livewire:modals.add-project />
 </div>
