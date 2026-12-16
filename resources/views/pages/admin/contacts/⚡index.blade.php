@@ -47,20 +47,20 @@ class extends Component {
 ?>
 
 <div>
-    <x-ui.page-header title="Contacts">
+    <x-ui.page-header :title="__('titles.contacts')">
         <x-ui.buttons.primary-button wire:click="$dispatch('open-add-contact')">
-            + Ajouter un nouveau contact
+            {{ __('actions.add-contact') }}
         </x-ui.buttons.primary-button>
     </x-ui.page-header>
 
-    <x-ui.search-input wire:model.live.debounce.300ms="search" placeholder="Chercher un contact" class="mb-8"/>
+    <x-ui.search-input wire:model.live.debounce.300ms="search" :placeholder="__('messages.search-contact')" class="mb-8"/>
 
     <x-ui.table>
         <x-slot:head>
-            <x-ui.table.th sortable :direction="$sortField === 'lastname' ? $sortDirection : null" wire:click="sortBy('lastname')">Nom</x-ui.table.th>
-            <x-ui.table.th sortable :direction="$sortField === 'firstname' ? $sortDirection : null" wire:click="sortBy('firstname')">Prénom</x-ui.table.th>
-            <x-ui.table.th sortable :direction="$sortField === 'email' ? $sortDirection : null" wire:click="sortBy('email')">Email</x-ui.table.th>
-            <x-ui.table.th align="center">Actions</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'lastname' ? $sortDirection : null" wire:click="sortBy('lastname')">{{ __('table.lastname') }}</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'firstname' ? $sortDirection : null" wire:click="sortBy('firstname')">{{ __('table.firstname') }}</x-ui.table.th>
+            <x-ui.table.th sortable :direction="$sortField === 'email' ? $sortDirection : null" wire:click="sortBy('email')">{{ __('table.email') }}</x-ui.table.th>
+            <x-ui.table.th align="center">{{ __('table.actions') }}</x-ui.table.th>
         </x-slot:head>
 
         @forelse ($this->contacts as $contact)
@@ -74,7 +74,7 @@ class extends Component {
             </tr>
         @empty
             <tr>
-                <x-ui.table.td colspan="4" class="text-center text-gray-500">Aucun contact trouvé.</x-ui.table.td>
+                <x-ui.table.td colspan="4" class="text-center text-gray-500">{{ __('messages.no-contact') }}</x-ui.table.td>
             </tr>
         @endforelse
     </x-ui.table>
