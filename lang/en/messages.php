@@ -21,4 +21,11 @@ return [
     'onboarding-text' => 'Prepare your juries, invite jury members and follow the evaluation of students in real time, from a single tool.',
     'no-contact-available' => 'No contact available.',
     'or-create-contact' => 'Or create a new contact',
+    'add-project-jiri-subtitle' => 'Add a project to the jury and set its weight.',
+    'new-project-subtitle' => 'Create a new project.',
+    'search-existing-project' => 'Search an existing project',
+    'no-project-available' => 'No project available.',
+    'or-create-project' => 'Or create a new project',
+    'weighted-total' => 'Weighted total: :total',
+    'global-evaluation' => 'Global evaluation: :total',
 ];
