@@ -13,4 +13,6 @@ return [
     'edit-project' => 'Modifier le projet',
     'students' => 'Étudiants',
     'jury-members' => 'Membres jury',
+    'settings' => 'Paramètres',
+    'account' => 'Compte',
 ];

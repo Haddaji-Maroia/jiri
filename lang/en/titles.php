@@ -13,4 +13,6 @@ return [
     'edit-project' => 'Edit project',
     'students' => 'Students',
     'jury-members' => 'Jury members',
+    'settings' => 'Settings',
+    'account' => 'Account',
 ];
