@@ -19,4 +19,6 @@ return [
     'add-later' => 'You will be able to add students, jury members and projects right after.',
     'onboarding-title' => 'Organize your juries easily',
     'onboarding-text' => 'Prepare your juries, invite jury members and follow the evaluation of students in real time, from a single tool.',
+    'no-contact-available' => 'No contact available.',
+    'or-create-contact' => 'Or create a new contact',
 ];

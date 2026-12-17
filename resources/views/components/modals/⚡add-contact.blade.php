@@ -50,6 +50,24 @@ new class extends Component {
             ->get();
     }
 
+    #[Computed]
+    public function title(): string
+    {
+        if ($this->editingId) {
+            return __('titles.edit-contact');
+        }
+
+        if (! $this->jiri) {
+            return __('titles.new-contact');
+        }
+
+        if ($this->role === 'evaluated') {
+            return __('actions.add-student');
+        }
+
+        return __('actions.add-member');
+    }
+
     public function attachContact(string $contactId): void
     {
         if ($this->jiri) {
@@ -112,10 +130,10 @@ new class extends Component {
 
 <div>
     <x-modals.modal :show="$open" close="$set('open', false)"
-                    :title="$editingId ? 'Modifier le contact' : (! $jiri ? 'Nouveau contact' : ($role === 'evaluated' ? 'Ajouter un étudiant' : 'Ajouter un membre du jury'))">
+                    :title="$this->title">
 
         <input type="search" wire:model.live="search"
-               placeholder="Chercher un contact"
+               placeholder="{{ __('messages.search-contact') }}"
                class="w-full border rounded-lg px-4 py-2 mb-3">
 
         <div class="space-y-2 mb-6 max-h-34 overflow-y-auto">
@@ -127,34 +145,34 @@ new class extends Component {
                     </div>
                     <button type="button" wire:click="attachContact('{{ $contact->id }}')"
                             class="shrink-0 text-blue-800 border border-blue-800 rounded-lg px-3 py-1 text-sm hover:bg-blue-50 cursor-pointer">
-                        Ajouter
+                        {{ __('actions.add') }}
                     </button>
                 </div>
             @empty
-                <p class="text-sm text-gray-500">Aucun contact disponible.</p>
+                <p class="text-sm text-gray-500">{{ __('messages.no-contact-available') }}</p>
             @endforelse
         </div>
 
-        <p class="text-sm font-semibold mb-3 pt-4 border-t">Ou créer un nouveau contact</p>
+        <p class="text-sm font-semibold mb-3 pt-4 border-t">{{ __('messages.or-create-contact') }}</p>
 
         <form wire:submit="createContact" class="space-y-3">
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <input type="text" wire:model="newFirstname" placeholder="Prénom" class="w-full border rounded-lg px-4 py-2">
+                    <input type="text" wire:model="newFirstname" placeholder="{{ __('table.firstname') }}" class="w-full border rounded-lg px-4 py-2">
                     @error('newFirstname') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <input type="text" wire:model="newLastname" placeholder="Nom" class="w-full border rounded-lg px-4 py-2">
+                    <input type="text" wire:model="newLastname" placeholder="{{ __('table.lastname') }}" class="w-full border rounded-lg px-4 py-2">
                     @error('newLastname') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
             <div>
-                <input type="email" wire:model="newEmail" placeholder="Email" class="w-full border rounded-lg px-4 py-2">
+                <input type="email" wire:model="newEmail" placeholder="{{ __('table.email') }}" class="w-full border rounded-lg px-4 py-2">
                 @error('newEmail') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
             <button type="submit" class="w-full bg-blue-800 text-white rounded-lg py-3 hover:bg-blue-900 cursor-pointer">
-                Créer et ajouter
+                {{ __('actions.create-and-add') }}
             </button>
         </form>
     </x-modals.modal>

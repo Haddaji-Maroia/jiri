@@ -6,7 +6,7 @@
 
             <div class="flex justify-between items-start mb-1">
                 <h2 class="font-semibold text-lg">{{ $title }}</h2>
-                <button type="button" wire:click="{{ $close }}" class="cursor-pointer" aria-label="Fermer">✕</button>
+                <button type="button" wire:click="{{ $close }}" class="cursor-pointer" aria-label="{{ __('actions.close') }}">✕</button>
             </div>
 
             @if ($subtitle)

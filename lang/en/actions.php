@@ -18,4 +18,5 @@ return [
     'login' => 'Log in',
     'register' => 'Create an account',
     'logout' => 'Log out',
+    'close' => 'Close',
 ];
