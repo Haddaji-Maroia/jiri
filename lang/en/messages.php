@@ -28,4 +28,5 @@ return [
     'or-create-project' => 'Or create a new project',
     'weighted-total' => 'Weighted total: :total',
     'global-evaluation' => 'Global evaluation: :total',
+    'edit-jiri-subtitle' => 'Edit the jury information.',
 ];
