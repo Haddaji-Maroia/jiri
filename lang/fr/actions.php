@@ -18,5 +18,6 @@ return [
     'login' => "M'identifier",
     'register' => 'Créer un compte',
     'logout' => 'Me déconnecter',
+    'close' => 'Fermer',
 ];
 

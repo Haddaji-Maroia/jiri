@@ -19,4 +19,6 @@ return [
     'add-later' => 'Vous pourrez ajouter les étudiants, les membres du jury et les projets juste après.',
     'onboarding-title' => 'Organisez vos jurys simplement',
     'onboarding-text' => "Préparez vos épreuves, invitez les membres du jury et suivez l'évaluation des étudiants en temps réel, depuis un seul outil.",
+    'no-contact-available' => 'Aucun contact disponible.',
+    'or-create-contact' => 'Ou créer un nouveau contact',
 ];
