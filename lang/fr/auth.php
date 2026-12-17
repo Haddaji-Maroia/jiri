@@ -19,6 +19,13 @@ return [
     'register-button' => 'Créer mon compte',
     'no-account' => 'Pas encore de compte ?',
     'has-account' => 'Déjà un compte ?',
-
+    'forgot-title' => 'Réinitialiser mon mot de passe',
+    'forgot-subtitle' => 'Entrez votre email, nous vous enverrons un lien de réinitialisation.',
+    'send-link' => 'Envoyer le lien',
+    'back-to-login' => 'Retour à la connexion',
+    'reset-title' => 'Nouveau mot de passe',
+    'reset-subtitle' => 'Choisissez un nouveau mot de passe pour votre compte.',
+    'new-password' => 'Nouveau mot de passe',
+    'save-password' => 'Enregistrer',
 
 ];

@@ -5,15 +5,15 @@
 
             <p class="text-2xl font-bold text-blue-800 mb-6">JIRI</p>
 
-            <h1 class="font-semibold text-lg mb-1">Nouveau mot de passe</h1>
-            <p class="text-sm text-gray-600 mb-8">Choisissez un nouveau mot de passe pour votre compte.</p>
+            <h1 class="font-semibold text-lg mb-1">{{ __('auth.reset-title') }}</h1>
+            <p class="text-sm text-gray-600 mb-8">{{ __('auth.reset-subtitle') }}</p>
 
             <x-auth.form-container action="{{ route('password.update') }}" method="POST">
                 @csrf
                 <input type="hidden" name="token" value="{{ request()->route('token') }}">
 
                 <div>
-                    <label class="block text-sm mb-2" for="email">Email</label>
+                    <label class="block text-sm mb-2" for="email">{{ __('auth.email') }}</label>
                     <input class="w-full border border-gray-800 rounded-lg px-4 py-2"
                            type="email"
                            name="email"
@@ -26,7 +26,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm mb-2" for="password">Nouveau mot de passe</label>
+                    <label class="block text-sm mb-2" for="password">{{ __('auth.new-password') }}</label>
                     <input class="w-full border border-gray-800 rounded-lg px-4 py-2"
                            type="password"
                            name="password"
@@ -37,7 +37,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm mb-2" for="password-confirmation">Répétez le mot de passe</label>
+                    <label class="block text-sm mb-2" for="password-confirmation">{{ __('auth.password-confirmation') }}</label>
                     <input class="w-full border border-gray-800 rounded-lg px-4 py-2"
                            type="password"
                            name="password_confirmation"
@@ -46,7 +46,7 @@
 
                 <button type="submit"
                         class="w-full bg-blue-800 text-white rounded-lg py-3 mt-2 hover:bg-blue-900 cursor-pointer">
-                    Enregistrer
+                    {{ __('auth.save-password') }}
                 </button>
             </x-auth.form-container>
 

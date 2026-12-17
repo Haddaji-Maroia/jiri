@@ -30,5 +30,13 @@ return [
     'register-button' => 'Create my account',
     'no-account' => 'No account yet?',
     'has-account' => 'Already have an account?',
+    'forgot-title' => 'Reset my password',
+    'forgot-subtitle' => 'Enter your email, we will send you a reset link.',
+    'send-link' => 'Send the link',
+    'back-to-login' => 'Back to login',
+    'reset-title' => 'New password',
+    'reset-subtitle' => 'Choose a new password for your account.',
+    'new-password' => 'New password',
+    'save-password' => 'Save',
 
 ];
