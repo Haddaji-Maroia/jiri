@@ -21,4 +21,11 @@ return [
     'onboarding-text' => "Préparez vos épreuves, invitez les membres du jury et suivez l'évaluation des étudiants en temps réel, depuis un seul outil.",
     'no-contact-available' => 'Aucun contact disponible.',
     'or-create-contact' => 'Ou créer un nouveau contact',
+    'add-project-jiri-subtitle' => "Ajoutez un projet à l'épreuve et définissez sa pondération.",
+    'new-project-subtitle' => 'Créez un nouveau projet.',
+    'search-existing-project' => 'Chercher un projet existant',
+    'no-project-available' => 'Aucun projet disponible.',
+    'or-create-project' => 'Ou créer un nouveau projet',
+    'weighted-total' => 'Total pondéré : :total',
+    'global-evaluation' => 'Évaluation globale : :total',
 ];

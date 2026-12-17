@@ -6,4 +6,9 @@ return [
     'date' => 'Date',
     'begins-at' => 'Heure de début',
     'ends-at' => 'Heure de fin',
+    'project-name' => 'Nom du projet',
+    'project-name-placeholder' => 'Ex. Portfolio',
+    'project-description-placeholder' => 'Courte description du projet...',
+    'specifications' => 'Cahier des charges',
+    'weight' => 'Pondération',
 ];

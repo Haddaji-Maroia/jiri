@@ -95,11 +95,10 @@ new class extends Component {
 
 <div>
     <x-modals.modal :show="$open" close="$set('open', false)"
-                    title="Ajouter un projet"
-                    :subtitle="$jiri ? 'Ajoutez un projet à l’épreuve et définissez sa pondération' : 'Créez un nouveau projet.'">
-
+                    :title="__('titles.add-project')"
+                    :subtitle="$jiri ? __('messages.add-project-jiri-subtitle') : __('messages.new-project-subtitle')">
         @if ($jiri)
-            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Chercher un projet existant"
+            <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('messages.search-existing-project') }}"
                    class="w-full border border-gray-800 rounded-lg px-4 py-3 mb-3">
 
             <div class="space-y-2 mb-6 max-h-8 overflow-y-auto">
@@ -111,35 +110,35 @@ new class extends Component {
                         </div>
                         <button type="button" wire:click="attachProject('{{ $project->id }}')"
                                 class="shrink-0 text-blue-800 border border-blue-800 rounded-lg px-3 py-1 text-sm hover:bg-blue-50 cursor-pointer">
-                            Ajouter
+                            {{ __('actions.add') }}
                         </button>
                     </div>
                 @empty
-                    <p class="text-sm text-gray-500">Aucun projet disponible.</p>
+                    <p class="text-sm text-gray-500">{{ __('messages.no-project-available') }}</p>
                 @endforelse
             </div>
 
-            <p class="text-sm font-semibold mb-4 pt-4 border-t">Ou créer un nouveau projet</p>
+            <p class="text-sm font-semibold mb-4 pt-4 border-t">{{ __('messages.or-create-project') }}</p>
         @endif
 
 
         <form wire:submit="createProject" class="space-y-5">
             <div>
-                <label for="newName" class="block mb-2">Nom du projet</label>
-                <input id="newName" type="text" wire:model="newName" placeholder="Ex. Portfolio"
+                <label for="newName" class="block mb-2">{{ __('forms.project-name') }}</label>
+                <input id="newName" type="text" wire:model="newName" placeholder="{{ __('forms.project-name-placeholder') }}"
                        class="w-full border border-gray-800 rounded-lg px-4 py-3">
                 @error('newName') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label for="newDescription" class="block mb-2">Description</label>
+                <label for="newDescription" class="block mb-2">{{ __('table.description') }}</label>
                 <textarea id="newDescription" wire:model="newDescription" rows="3"
-                          placeholder="Courte description du projet..."
+                          placeholder="{{ __('forms.project-description-placeholder') }}"
                           class="w-full border border-gray-800 rounded-lg px-4 py-3"></textarea>
             </div>
 
             <div>
-                <label for="newRepoUrl" class="block mb-2">Cahier des charges</label>
+                <label for="newRepoUrl" class="block mb-2">{{ __('forms.specifications') }}</label>
                 <input id="newRepoUrl" type="url" wire:model="newRepoUrl" placeholder="https://github.com/..."
                        class="w-full border border-gray-800 rounded-lg px-4 py-3">
                 @error('newRepoUrl') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
@@ -147,7 +146,7 @@ new class extends Component {
 
             @if ($jiri)
                 <div>
-                    <label for="weight" class="block mb-2">Pondération</label>
+                    <label for="weight" class="block mb-2">{{ __('forms.weight') }}</label>
                     <input id="weight" type="number" step="0.05" min="0" max="1"
                            wire:model.live.debounce.300ms="weight" placeholder="0.20"
                            class="w-full border border-gray-800 rounded-lg px-4 py-3">
@@ -155,15 +154,15 @@ new class extends Component {
                 </div>
 
                 <div class="flex justify-between text-sm">
-                    <span>Total pondéré : {{ number_format($this->weightedTotal, 2) }}</span>
+                    <span>{{ __('messages.weighted-total', ['total' => number_format($this->weightedTotal, 2)]) }}</span>
                     <span @class(['text-red-500' => $this->weightedTotal > 1])>
-                        Évaluation globale : {{ number_format(1 - $this->weightedTotal, 2) }}
+                        {{ __('messages.global-evaluation', ['total' => number_format(1 - $this->weightedTotal, 2)]) }}
                     </span>
                 </div>
             @endif
 
             <button type="submit" class="w-full bg-blue-800 text-white rounded-lg py-3 hover:bg-blue-900 cursor-pointer">
-                Ajouter
+                {{ __('actions.add') }}
             </button>
         </form>
     </x-modals.modal>
