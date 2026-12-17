@@ -28,4 +28,5 @@ return [
     'or-create-project' => 'Ou créer un nouveau projet',
     'weighted-total' => 'Total pondéré : :total',
     'global-evaluation' => 'Évaluation globale : :total',
+    'edit-jiri-subtitle' => "Modifiez les informations de l'épreuve.",
 ];

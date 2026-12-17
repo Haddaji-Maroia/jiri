@@ -31,15 +31,15 @@ new class extends Component {
 
 <div>
     <x-modals.modal :show="$open" close="$set('open', false)"
-                    title="Modifier l'épreuve" subtitle="Modifiez les informations de l'épreuve.">
+                    :title="__('titles.edit-jiri')" :subtitle="__('messages.edit-jiri-subtitle')">
         <form wire:submit="save">
-            <x-forms.label-and-input type="text" model="form.name" name="form.name">Nom de l'épreuve</x-forms.label-and-input>
-            <x-forms.label-and-input type="date" model="form.date" name="form.date">Date</x-forms.label-and-input>
-            <x-forms.label-and-input type="time" model="form.begins_at" name="form.begins_at">Heure de début</x-forms.label-and-input>
-            <x-forms.label-and-input type="time" model="form.ends_at" name="form.ends_at">Heure de fin</x-forms.label-and-input>
+            <x-forms.label-and-input type="text" model="form.name" name="form.name">{{ __('forms.jiri-name') }}</x-forms.label-and-input>
+            <x-forms.label-and-input type="date" model="form.date" name="form.date">{{ __('forms.date') }}</x-forms.label-and-input>
+            <x-forms.label-and-input type="time" model="form.begins_at" name="form.begins_at">{{ __('forms.begins-at') }}</x-forms.label-and-input>
+            <x-forms.label-and-input type="time" model="form.ends_at" name="form.ends_at">{{ __('forms.ends-at') }}</x-forms.label-and-input>
 
             <button type="submit" class="w-full bg-blue-800 text-white rounded-lg py-3 mt-4 hover:bg-blue-900 cursor-pointer">
-                Enregistrer les modifications
+                {{ __('actions.save') }}
             </button>
         </form>
     </x-modals.modal>
