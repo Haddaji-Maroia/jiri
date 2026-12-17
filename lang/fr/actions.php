@@ -4,6 +4,7 @@ return [
     'add-jiri' => '+ Ajouter une épreuve',
     'add-contact' => '+ Ajouter un nouveau contact',
     'add-project' => '+ Ajouter un nouveau projet',
+    'add-jiri-project' => 'Ajouter un projet',
     'add-student' => 'Ajouter un étudiant',
     'add-member' => 'Ajouter un membre',
     'add' => 'Ajouter',

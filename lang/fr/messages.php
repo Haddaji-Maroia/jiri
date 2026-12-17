@@ -10,4 +10,11 @@ return [
     'search-jiri' => 'Chercher une épreuve',
     'search-contact' => 'Chercher un contact',
     'search-project' => 'Chercher un projet',
+    'search-student' => 'Chercher un étudiant',
+    'search-member' => 'Chercher un membre',
+    'students-count' => ':count étudiant|:count étudiants',
+    'members-count' => ':count membre|:count membres',
+    'projects-count' => ':count projet|:count projets',
+    'new-jiri-subtitle' => 'Créez une nouvelle épreuve pour organiser votre jury.',
+    'add-later' => 'Vous pourrez ajouter les étudiants, les membres du jury et les projets juste après.',
 ];
