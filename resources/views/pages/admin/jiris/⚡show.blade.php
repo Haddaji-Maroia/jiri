@@ -84,7 +84,7 @@ class extends Component {
         </div>
 
         <button type="button" wire:click="$dispatch('edit-jiri', { id: '{{ $jiri->id }}' })" class="btn-sec">
-            Modifier l'épreuve
+            {{ __('actions.edit-jiri') }}
         </button>
     </div>
 
@@ -92,40 +92,40 @@ class extends Component {
 
         <section>
             <div class="mb-4">
-                <h2 class="text-lg font-semibold">Étudiants</h2>
-                <p class="text-sm text-gray-500">{{ $this->students->count() }} étudiant(s)</p>
+                <h2 class="text-lg font-semibold">{{ __('titles.students') }}</h2>
+                <p class="text-sm text-gray-500">{{ trans_choice('messages.students-count', $this->students->count()) }}</p>
             </div>
 
             <div class="flex items-center gap-3 mb-4">
-                <x-ui.search-input wire:model.live.debounce.300ms="studentSearch" placeholder="Chercher un étudiant" class="flex-1" />
-                <x-ui.buttons.add-button wire:click="$dispatch('open-add-contact', { role: 'evaluated' })">Ajouter un étudiant</x-ui.buttons.add-button>
+                <x-ui.search-input wire:model.live.debounce.300ms="studentSearch" :placeholder="__('messages.search-student')" class="flex-1" />
+                <x-ui.buttons.add-button wire:click="$dispatch('open-add-contact', { role: 'evaluated' })">{{ __('actions.add-student') }}</x-ui.buttons.add-button>
             </div>
 
             <div class="space-y-3">
                 @forelse ($this->students as $student)
                     <x-jiri.person-card :contact="$student" wire:key="student-{{ $student->id }}" />
                 @empty
-                    <p class="text-gray-500">Aucun étudiant trouvé.</p>
+                    <p class="text-gray-500">{{ __('messages.no-student') }}</p>
                 @endforelse
             </div>
         </section>
 
         <section>
             <div class="mb-4">
-                <h2 class="text-lg font-semibold">Membres jury</h2>
-                <p class="text-sm text-gray-500">{{ $this->evaluators->count() }} membre(s)</p>
+                <h2 class="text-lg font-semibold">{{ __('titles.jury-members') }}</h2>
+                <p class="text-sm text-gray-500">{{ trans_choice('messages.members-count', $this->evaluators->count()) }}</p>
             </div>
 
             <div class="flex items-center gap-3 mb-4">
-                <x-ui.search-input wire:model.live.debounce.300ms="evaluatorSearch" placeholder="Chercher un membre" class="flex-1" />
-                <x-ui.buttons.add-button wire:click="$dispatch('open-add-contact', { role: 'evaluator' })">Ajouter un membre</x-ui.buttons.add-button>
+                <x-ui.search-input wire:model.live.debounce.300ms="evaluatorSearch" :placeholder="__('messages.search-member')" class="flex-1" />
+                <x-ui.buttons.add-button wire:click="$dispatch('open-add-contact', { role: 'evaluator' })">{{ __('actions.add-member') }}</x-ui.buttons.add-button>
             </div>
 
             <div class="space-y-3">
                 @forelse ($this->evaluators as $evaluator)
                     <x-jiri.person-card :contact="$evaluator" color="bg-gray-200" wire:key="evaluator-{{ $evaluator->id }}" />
                 @empty
-                    <p class="text-gray-500">Aucun membre trouvé.</p>
+                    <p class="text-gray-500">{{ __('messages.no-member') }}</p>
                 @endforelse
             </div>
         </section>
@@ -134,20 +134,20 @@ class extends Component {
 
     <section>
         <div class="mb-4">
-            <h2 class="text-lg font-semibold">Projets</h2>
-            <p class="text-sm text-gray-500">{{ $this->projects->count() }} projet(s)</p>
+            <h2 class="text-lg font-semibold">{{ __('titles.projects') }}</h2>
+            <p class="text-sm text-gray-500">{{ trans_choice('messages.projects-count', $this->projects->count()) }}</p>
         </div>
 
         <div class="flex items-center gap-3 mb-4">
-            <x-ui.search-input wire:model.live.debounce.300ms="projectSearch" placeholder="Chercher un projet" class="flex-1 md:flex-none" />
-            <x-ui.buttons.add-button wire:click="$dispatch('open-add-project')">Ajouter un projet</x-ui.buttons.add-button>
+            <x-ui.search-input wire:model.live.debounce.300ms="projectSearch" :placeholder="__('messages.search-project')" class="flex-1 md:flex-none" />
+            <x-ui.buttons.add-button wire:click="$dispatch('open-add-project')">{{ __('actions.add-jiri-project') }}</x-ui.buttons.add-button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             @forelse ($this->projects as $project)
                 <x-jiri.project-card :project="$project" wire:key="project-{{ $project->id }}" />
             @empty
-                <p class="text-gray-500 col-span-full">Aucun projet trouvé.</p>
+                <p class="text-gray-500 col-span-full">{{ __('messages.no-project') }}</p>
             @endforelse
         </div>
     </section>

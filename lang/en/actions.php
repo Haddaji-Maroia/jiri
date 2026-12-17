@@ -4,6 +4,7 @@ return [
     'add-jiri' => '+ Add a jury',
     'add-contact' => '+ Add a new contact',
     'add-project' => '+ Add a new project',
+    'add-jiri-project' => 'Add a project',
     'add-student' => 'Add a student',
     'add-member' => 'Add a member',
     'add' => 'Add',
