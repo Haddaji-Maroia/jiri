@@ -17,4 +17,6 @@ return [
     'projects-count' => ':count projet|:count projets',
     'new-jiri-subtitle' => 'Créez une nouvelle épreuve pour organiser votre jury.',
     'add-later' => 'Vous pourrez ajouter les étudiants, les membres du jury et les projets juste après.',
+    'onboarding-title' => 'Organisez vos jurys simplement',
+    'onboarding-text' => "Préparez vos épreuves, invitez les membres du jury et suivez l'évaluation des étudiants en temps réel, depuis un seul outil.",
 ];
