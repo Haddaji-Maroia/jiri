@@ -17,4 +17,6 @@ return [
     'projects-count' => ':count project|:count projects',
     'new-jiri-subtitle' => 'Create a new jury to organize your evaluation.',
     'add-later' => 'You will be able to add students, jury members and projects right after.',
+    'onboarding-title' => 'Organize your juries easily',
+    'onboarding-text' => 'Prepare your juries, invite jury members and follow the evaluation of students in real time, from a single tool.',
 ];
