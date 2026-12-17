@@ -1,10 +1,10 @@
 <x-layouts.admin>
 
     <div class="flex justify-between items-center mb-8">
-        <input type="search" placeholder="Chercher une épreuve"
+        <input type="search" placeholder="{{ __('messages.search-jiri') }}"
                class="bg-white rounded-lg px-4 py-3 w-72">
 
-        <a href="{{ route('jiri.create') }}" class="btn-main">+ Ajouter une épreuve</a>
+        <a href="{{ route('jiri.create') }}" class="btn-main">{{ __('actions.add-jiri') }}</a>
     </div>
 
     <x-jiri.section title="En cours">
