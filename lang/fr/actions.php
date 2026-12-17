@@ -17,5 +17,6 @@ return [
     'cancel' => 'Annuler',
     'login' => "M'identifier",
     'register' => 'Créer un compte',
+    'logout' => 'Me déconnecter',
 ];
 
