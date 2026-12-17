@@ -28,13 +28,13 @@ new class extends Component
 ?>
 
 <div class="flex justify-center gap-3">
-    <button type="button" wire:click="edit" aria-label="Modifier" class="cursor-pointer hover:text-blue-800">
+    <button type="button" wire:click="edit" aria-label="{{ __('actions.edit') }}" class="cursor-pointer hover:text-blue-800">
         <x-icons.pencil />
     </button>
 
     <button type="button" wire:click="delete"
-            wire:confirm="Voulez-vous vraiment supprimer cet élément ?"
-            aria-label="Supprimer" class="cursor-pointer hover:text-red-600">
+            wire:confirm="{{ __('messages.confirm-delete') }}"
+            aria-label="{{ __('actions.delete') }}">
         <x-icons.trash />
     </button>
 </div>

@@ -11,21 +11,21 @@
             <a href="{{ route('jiri.index') }}">
                 <div class="flex gap-3 px-3 py-2 rounded-lg text-gray-800 hover:bg-gray-100 ">
                     <x-icons.jiri-svg/>
-                    Épreuves
+                    {{ __('titles.jiris') }}
                 </div>
             </a>
 
             <a href="{{ route('contacts') }}">
                 <div class="flex gap-3 px-3 py-2 rounded-lg text-gray-800 hover:bg-gray-100 ">
                     <x-icons.contacts-svg/>
-                    Contacts
+                    {{ __('titles.contacts') }}
                 </div>
             </a>
 
             <a href="{{ route('projects') }}">
                 <div class="flex gap-3 px-3 py-2 rounded-lg text-gray-800 hover:bg-gray-100 ">
                     <x-icons.projects-svg/>
-                    Projets
+                    {{__('titles.projects')}}
                 </div>
             </a>
 
@@ -35,13 +35,13 @@
             <a href="#">
                 <div class="flex gap-3 px-3 py-2 rounded-lg text-gray-800 hover:bg-gray-100">
                     <x-icons.settings-svg/>
-                    Settings
+                    {{__('titles.settings')}}
                 </div>
             </a>
             <a href="{{ route('account') }}">
                 <div class="flex gap-3 px-3 py-2 rounded-lg text-gray-800 hover:bg-gray-100 ">
                     <x-icons.account-svg/>
-                    Account
+                    {{__('titles.account')}}
                 </div>
             </a>
         </nav>
