@@ -8,7 +8,7 @@ use Livewire\Form;
 
 class JiriForm extends Form
 {
-    public ?Jiri $jiri;
+    public ?Jiri $jiri = null;
 
     #[Validate('required|min:3')]
     public string $name = '';

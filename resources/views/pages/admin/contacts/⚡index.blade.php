@@ -37,7 +37,7 @@ class extends Component {
         }
     }
 
-    #[On('contact-added')]
+    #[On('contact-saved')]
     #[On('contact-deleted')]
     public function refreshContacts(): void
     {
@@ -48,7 +48,7 @@ class extends Component {
 
 <div>
     <x-ui.page-header :title="__('titles.contacts')">
-        <x-ui.buttons.primary-button wire:click="$dispatch('open-add-contact')">
+        <x-ui.buttons.primary-button wire:click="$dispatch('create-contact')">
             {{ __('actions.add-contact') }}
         </x-ui.buttons.primary-button>
     </x-ui.page-header>
@@ -79,5 +79,5 @@ class extends Component {
         @endforelse
     </x-ui.table>
 
-    <livewire:modals.add-contact/>
+    <livewire:modals.contact />
 </div>
