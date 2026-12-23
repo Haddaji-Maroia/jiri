@@ -66,6 +66,19 @@ class extends Component {
     {
         $this->jiri->refresh();
     }
+
+
+    public function detachContact(string $contactId): void
+    {
+        // tolgo la partecipazione, il contatto resta nella pagina contacts
+        $this->jiri->contacts()->detach($contactId);
+    }
+
+    public function changeRole(string $contactId, string $role): void
+    {
+        // cambio solo il ruolo nella riga di attendances
+        $this->jiri->contacts()->updateExistingPivot($contactId, ['role' => $role]);
+    }
 };
 ?>
 
@@ -103,7 +116,18 @@ class extends Component {
 
             <div class="space-y-3">
                 @forelse ($this->students as $student)
-                    <x-jiri.person-card :contact="$student" wire:key="student-{{ $student->id }}" />
+                    <x-jiri.person-card :contact="$student" wire:key="student-{{ $student->id }}">
+                        <button type="button" wire:click="changeRole('{{ $student->id }}', 'evaluator')"
+                                class="text-sm text-blue-800 hover:underline cursor-pointer">
+                            {{ __('actions.make-evaluator') }}
+                        </button>
+
+                        <button type="button" wire:click="detachContact('{{ $student->id }}')"
+                                wire:confirm="{{ __('messages.confirm-detach', ['name' => $student->lastname . ' ' . $student->firstname]) }}"
+                                aria-label="{{ __('actions.detach') }}" class="cursor-pointer hover:text-red-600">
+                            <x-icons.trash />
+                        </button>
+                    </x-jiri.person-card>
                 @empty
                     <p class="text-gray-500">{{ __('messages.no-student') }}</p>
                 @endforelse
@@ -123,7 +147,18 @@ class extends Component {
 
             <div class="space-y-3">
                 @forelse ($this->evaluators as $evaluator)
-                    <x-jiri.person-card :contact="$evaluator" color="bg-gray-200" wire:key="evaluator-{{ $evaluator->id }}" />
+                    <x-jiri.person-card :contact="$evaluator" color="bg-gray-200" wire:key="evaluator-{{ $evaluator->id }}">
+                        <button type="button" wire:click="changeRole('{{ $evaluator->id }}', 'evaluated')"
+                                class="text-sm text-blue-800 hover:underline cursor-pointer">
+                            {{ __('actions.make-student') }}
+                        </button>
+
+                        <button type="button" wire:click="detachContact('{{ $evaluator->id }}')"
+                                wire:confirm="{{ __('messages.confirm-detach', ['name' => $evaluator->lastname . ' ' . $evaluator->firstname]) }}"
+                                aria-label="{{ __('actions.detach') }}" class="cursor-pointer hover:text-red-600">
+                            <x-icons.trash />
+                        </button>
+                    </x-jiri.person-card>
                 @empty
                     <p class="text-gray-500">{{ __('messages.no-member') }}</p>
                 @endforelse
@@ -145,7 +180,13 @@ class extends Component {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             @forelse ($this->projects as $project)
-                <x-jiri.project-card :project="$project" wire:key="project-{{ $project->id }}" />
+                <x-jiri.project-card :project="$project" wire:key="project-{{ $project->id }}">
+                    <button type="button" wire:click="detachContact('{{ $project->id  }}')"
+                            wire:confirm="{{ __('messages.confirm-detach', ['name' => $project->name]) }}"
+                            aria-label="{{ __('actions.detach') }}" class="cursor-pointer hover:text-red-600">
+                        <x-icons.trash />
+                    </button>
+                </x-jiri.project-card>
             @empty
                 <p class="text-gray-500 col-span-full">{{ __('messages.no-project') }}</p>
             @endforelse

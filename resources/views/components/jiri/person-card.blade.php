@@ -10,4 +10,9 @@
         <h3 class="font-medium">{{ $contact->lastname }} {{ $contact->firstname }}</h3>
         <p class="text-sm text-gray-400 truncate">{{ $contact->email }}</p>
     </div>
+    @if ($slot->isNotEmpty())
+        <div class="ml-auto flex items-center gap-2 shrink-0">
+            {{ $slot }}
+        </div>
+    @endif
 </div>

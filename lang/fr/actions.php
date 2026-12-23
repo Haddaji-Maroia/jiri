@@ -19,5 +19,9 @@ return [
     'register' => 'Créer un compte',
     'logout' => 'Me déconnecter',
     'close' => 'Fermer',
+    'add-selected' => 'Ajouter la sélection (:count)',
+    'detach' => 'Retirer',
+    'make-evaluator' => 'Passer en jury',
+    'make-student' => 'Passer en étudiant',
 ];
 
