@@ -29,4 +29,7 @@ return [
     'weighted-total' => 'Total pondéré : :total',
     'global-evaluation' => 'Évaluation globale : :total',
     'edit-jiri-subtitle' => "Modifiez les informations de l'épreuve.",
+    'confirm-delete-used' => "Attention : cet élément est utilisé dans ces épreuves : :jiris. Il en sera retiré. Voulez-vous vraiment le supprimer ?",
+    'confirm-detach' => 'Voulez-vous vraiment retirer :name de cette épreuve ?',
+    'choose-existing-project' => 'Choisir un projet existant',
 ];

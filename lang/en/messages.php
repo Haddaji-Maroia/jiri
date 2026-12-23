@@ -29,4 +29,7 @@ return [
     'weighted-total' => 'Weighted total: :total',
     'global-evaluation' => 'Global evaluation: :total',
     'edit-jiri-subtitle' => 'Edit the jury information.',
+    'confirm-delete-used' => 'Warning: this item is used in these juries: :jiris. It will be removed from them. Do you really want to delete it?',
+    'confirm-detach' => 'Do you really want to remove :name from this jury?',
+    'choose-existing-project' => 'Choose an existing project',
 ];
