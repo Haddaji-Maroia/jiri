@@ -19,4 +19,8 @@ return [
     'register' => 'Create an account',
     'logout' => 'Log out',
     'close' => 'Close',
+    'add-selected' => 'Add selection (:count)',
+    'detach' => 'Remove',
+    'make-evaluator' => 'Make jury member',
+    'make-student' => 'Make student',
 ];
