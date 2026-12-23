@@ -26,7 +26,10 @@ class JiriSeeder extends Seeder
             $evaluators = $contacts->diff($students)->random(3);
             $jiri->contacts()->attach($evaluators->pluck('id'), ['role' => 'evaluator']);
 
-            $jiri->projects()->attach($projects->random(2)->pluck('id'), ['percentage' => 50]);
+            $weights = [20, 30, 30];
+            foreach ($projects->random(3)->values() as $index => $project) {
+                $jiri->projects()->attach($project->id, ['percentage' => $weights[$index]]);
+            }
         }
     }
 }
