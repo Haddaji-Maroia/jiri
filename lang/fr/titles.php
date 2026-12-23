@@ -15,4 +15,8 @@ return [
     'jury-members' => 'Membres jury',
     'settings' => 'Paramètres',
     'account' => 'Compte',
+    'jiris-ongoing' => 'En cours',
+    'jiris-upcoming' => 'À venir',
+    'jiris-finished' => 'Terminées',
+    'jiris-archived' => 'Archivées',
 ];
