@@ -8,4 +8,9 @@
         </span>
     </div>
     <p class="text-gray-600 text-sm line-clamp-2">{{ $project->description }}</p>
+    @if ($slot->isNotEmpty())
+        <div class="ml-auto flex items-center gap-2 shrink-0">
+            {{ $slot }}
+        </div>
+    @endif
 </div>
