@@ -7,10 +7,6 @@ Route::get('/', function () {
 })->name('onboarding');
 
 Route::middleware('auth')->group(function (){
-    Route::get('/dashboard', function () {
-        return view('pages.admin.home.dashboard');
-    })->name('dashboard');
-
 
     Route::get('/account', function (){
         return view('pages.admin.profile.profile');
@@ -18,6 +14,7 @@ Route::middleware('auth')->group(function (){
 
 
     //routes Livewire
+    Route::livewire('/dashboard', 'pages::admin.home.dashboard')->name('dashboard');
     Route::livewire('/jiri', 'pages::admin.jiris.index')->name('jiri.index');
     Route::livewire('/jiri/create', 'pages::admin.jiris.create')->name('jiri.create');
     Route::livewire('jiri/{jiri:slug}', 'pages::admin.jiris.show')->name('jiri.show');
