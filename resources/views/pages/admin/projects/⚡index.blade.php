@@ -34,7 +34,7 @@ class extends Component {
         }
     }
 
-    #[On('project-added')]
+    #[On('project-saved')]
     #[On('project-deleted')]
     public function refreshProjects(): void
     {
@@ -45,7 +45,7 @@ class extends Component {
 
 <div>
     <x-ui.page-header :title="__('titles.projects')">
-        <x-ui.buttons.primary-button wire:click="$dispatch('open-add-project')">
+        <x-ui.buttons.primary-button wire:click="$dispatch('create-project')">
             {{ __('actions.add-project') }}
         </x-ui.buttons.primary-button>
     </x-ui.page-header>
@@ -90,5 +90,5 @@ class extends Component {
         @endforelse
     </x-ui.table>
 
-    <livewire:modals.add-project />
+    <livewire:modals.project />
 </div>
