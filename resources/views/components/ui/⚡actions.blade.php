@@ -1,11 +1,40 @@
 <?php
 
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 new class extends Component
 {
     public string $type;
     public string $itemId;
+
+    protected function relation(): string
+    {
+        return match ($this->type) {
+            'jiri' => 'jiris',
+            'contact' => 'contacts',
+            'project' => 'projects',
+        };
+    }
+
+    #[Computed]
+    public function confirmMessage(): string
+    {
+        if ($this->type === 'jiri') {
+            return __('messages.confirm-delete');
+        }
+
+        $relation = $this->relation();
+        $item = auth()->user()->$relation()->with('jiris')->findOrFail($this->itemId);
+
+        if ($item->jiris->isEmpty()) {
+            return __('messages.confirm-delete');
+        }
+
+        return __('messages.confirm-delete-used', [
+            'jiris' => $item->jiris->pluck('name')->join(', '),
+        ]);
+    }
 
     public function edit(): void
     {
@@ -14,11 +43,7 @@ new class extends Component
 
     public function delete(): void
     {
-        $relation = match ($this->type) {
-            'jiri' => 'jiris',
-            'contact' => 'contacts',
-            'project' => 'projects',
-        };
+        $relation = $this->relation();
 
         auth()->user()->$relation()->findOrFail($this->itemId)->delete();
 
@@ -33,7 +58,7 @@ new class extends Component
     </button>
 
     <button type="button" wire:click="delete"
-            wire:confirm="{{ __('messages.confirm-delete') }}"
+            wire:confirm="{{ $this->confirmMessage }}"
             aria-label="{{ __('actions.delete') }}">
         <x-icons.trash />
     </button>
