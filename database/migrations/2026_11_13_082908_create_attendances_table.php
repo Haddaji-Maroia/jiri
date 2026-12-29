@@ -8,6 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('attendances', function (Blueprint $table) {
+            $table->id();
             $table->foreignUuid('jiri_id')->constrained()->cascadeOnDelete();
             $table->foreignUuid('contact_id')->constrained()->cascadeOnDelete();
             $table->string('role');
