@@ -8,8 +8,9 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('assignments', function (Blueprint $table) {
-            $table->foreignId('jiri_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+            $table->id();
+            $table->foreignUuid('jiri_id')->constrained()->cascadeOnDelete();
+            $table->foreignUuid('project_id')->constrained()->cascadeOnDelete();
             $table->unsignedTinyInteger('percentage');
             $table->timestamps();
         });
